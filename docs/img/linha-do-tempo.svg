@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img"
+     aria-labelledby="titulo descricao">
+  <title id="titulo">Linha do tempo do projeto NCI Idade Dourada</title>
+  <desc id="descricao">Imersão no NCI e primeira entrevista em setembro de 2026; protótipos e segunda entrevista até
+    outubro; documento de requisitos em 23/10; primeiro commit em 25/10; requisitos no repositório em 07/11; respostas
+    do NCI em 21/11; ambiente de teste no Render em 22/11; produção em 2027.</desc>
+  <style>
+    text { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+    .faixa { font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    .data { font-size: 13px; font-weight: 700; fill: #39685a; }
+    .titulo { font-size: 15px; font-weight: 700; fill: #22332d; }
+    .texto { font-size: 12.5px; fill: #4a5a53; }
+  </style>
+
+  <rect width="960" height="400" rx="16" fill="#fbfcfa"/>
+
+  <!-- Faixas das fases -->
+  <rect x="24" y="16" width="438" height="368" rx="12" fill="#f8f0d5"/>
+  <rect x="474" y="16" width="462" height="368" rx="12" fill="#d7e5d5"/>
+  <text x="40" y="40" class="faixa" fill="#8a6d1f">ANTES DO CÓDIGO · DATAS APROXIMADAS</text>
+  <text x="490" y="40" class="faixa" fill="#39685a">CÓDIGO, TESTES E DEPLOY</text>
+
+  <!-- Linha -->
+  <line x1="44" y1="200" x2="916" y2="200" stroke="#39685a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M916 192 L930 200 L916 208 Z" fill="#39685a"/>
+
+  <!-- Marcos: x = 75, 185, 295, 405 | 525, 635, 745, 860 -->
+  <g fill="#ffffff" stroke="#39685a" stroke-width="3">
+    <circle cx="75" cy="200" r="9"/>
+    <circle cx="185" cy="200" r="9"/>
+    <circle cx="295" cy="200" r="9"/>
+    <circle cx="405" cy="200" r="9"/>
+    <circle cx="525" cy="200" r="9"/>
+    <circle cx="635" cy="200" r="9"/>
+    <circle cx="745" cy="200" r="9"/>
+  </g>
+  <circle cx="860" cy="200" r="9" fill="#39685a"/>
+
+  <!-- Hastes -->
+  <g stroke="#9bb8a5" stroke-width="1.5">
+    <line x1="75" y1="150" x2="75" y2="189"/>
+    <line x1="185" y1="211" x2="185" y2="250"/>
+    <line x1="295" y1="150" x2="295" y2="189"/>
+    <line x1="405" y1="211" x2="405" y2="250"/>
+    <line x1="525" y1="150" x2="525" y2="189"/>
+    <line x1="635" y1="211" x2="635" y2="250"/>
+    <line x1="745" y1="150" x2="745" y2="189"/>
+    <line x1="860" y1="211" x2="860" y2="250"/>
+  </g>
+
+  <!-- 1. Imersão (acima) -->
+  <text x="40" y="76" class="data">≈ set/2026</text>
+  <text x="40" y="96" class="titulo">Imersão no NCI</text>
+  <text x="40" y="114" class="texto">1ª entrevista, FMR da</text>
+  <text x="40" y="130" class="texto">prefeitura, grade e listas</text>
+  <text x="40" y="146" class="texto">de presença em papel</text>
+
+  <!-- 2. Protótipos (abaixo) -->
+  <text x="140" y="270" class="data">≈ set–out/2026</text>
+  <text x="140" y="290" class="titulo">Protótipos</text>
+  <text x="140" y="308" class="texto">visual (telas) e de</text>
+  <text x="140" y="324" class="texto">regras em Python,</text>
+  <text x="140" y="340" class="texto">simulando cadastro,</text>
+  <text x="140" y="356" class="texto">chamada e FMR</text>
+
+  <!-- 3. 2ª entrevista (acima) -->
+  <text x="250" y="76" class="data">≈ out/2026</text>
+  <text x="250" y="96" class="titulo">2ª entrevista</text>
+  <text x="250" y="114" class="texto">protótipo visual discutido</text>
+  <text x="250" y="130" class="texto">com o NCI; regras do FMR</text>
+  <text x="250" y="146" class="texto">e da LGPD confirmadas</text>
+
+  <!-- 4. Requisitos (abaixo) -->
+  <text x="322" y="270" class="data">23/10/2026</text>
+  <text x="322" y="290" class="titulo">Requisitos</text>
+  <text x="322" y="308" class="texto">contexto consolidado</text>
+  <text x="322" y="324" class="texto">→ RF, RNF e RN com</text>
+  <text x="322" y="340" class="texto">status e dúvidas</text>
+  <text x="322" y="356" class="texto">para o NCI</text>
+
+  <!-- 5. Codificação (acima) -->
+  <text x="490" y="76" class="data">25/10 → nov/2026</text>
+  <text x="490" y="96" class="titulo">Codificação</text>
+  <text x="490" y="114" class="texto">Django + PostgreSQL, uma</text>
+  <text x="490" y="130" class="texto">branch por requisito,</text>
+  <text x="490" y="146" class="texto">CI e code review</text>
+
+  <!-- 6. Respostas do NCI (abaixo) -->
+  <text x="590" y="270" class="data">21/11/2026</text>
+  <text x="590" y="290" class="titulo">Respostas do NCI</text>
+  <text x="590" y="308" class="texto">dúvidas pendentes viram</text>
+  <text x="590" y="324" class="texto">requisitos confirmados</text>
+
+  <!-- 7. Ambiente de teste (acima) -->
+  <text x="710" y="76" class="data">22/11/2026</text>
+  <text x="710" y="96" class="titulo">Ambiente de teste</text>
+  <text x="710" y="114" class="texto">no Render, com dados</text>
+  <text x="710" y="130" class="texto">fictícios, para a equipe</text>
+  <text x="710" y="146" class="texto">do NCI experimentar</text>
+
+  <!-- 8. Produção (abaixo) -->
+  <text x="778" y="270" class="data">2027</text>
+  <text x="778" y="290" class="titulo">Produção</text>
+  <text x="778" y="308" class="texto">com dados reais, em</text>
+  <text x="778" y="324" class="texto">hospedagem a combinar</text>
+  <text x="778" y="340" class="texto">com o NCI</text>
+</svg>

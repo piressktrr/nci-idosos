@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img"
+     aria-labelledby="titulo descricao">
+  <title id="titulo">NCI Idade Dourada project timeline</title>
+  <desc id="descricao">Immersion at NCI and first interview around September 2026; prototypes and second interview by
+    October; requirements document on Oct 23; first commit on Oct 25; NCI answers on Nov 21; test environment on
+    Render on Nov 22; production in 2027.</desc>
+  <style>
+    text { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+    .faixa { font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    .data { font-size: 13px; font-weight: 700; fill: #39685a; }
+    .titulo { font-size: 15px; font-weight: 700; fill: #22332d; }
+    .texto { font-size: 12.5px; fill: #4a5a53; }
+  </style>
+
+  <rect width="960" height="400" rx="16" fill="#fbfcfa"/>
+
+  
+  <rect x="24" y="16" width="438" height="368" rx="12" fill="#f8f0d5"/>
+  <rect x="474" y="16" width="462" height="368" rx="12" fill="#d7e5d5"/>
+  <text x="40" y="40" class="faixa" fill="#8a6d1f">BEFORE CODE · APPROXIMATE DATES</text>
+  <text x="490" y="40" class="faixa" fill="#39685a">CODE, TESTS AND DEPLOY</text>
+
+  
+  <line x1="44" y1="200" x2="916" y2="200" stroke="#39685a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M916 192 L930 200 L916 208 Z" fill="#39685a"/>
+
+  <g fill="#ffffff" stroke="#39685a" stroke-width="3">
+    <circle cx="75" cy="200" r="9"/>
+    <circle cx="185" cy="200" r="9"/>
+    <circle cx="295" cy="200" r="9"/>
+    <circle cx="405" cy="200" r="9"/>
+    <circle cx="525" cy="200" r="9"/>
+    <circle cx="635" cy="200" r="9"/>
+    <circle cx="745" cy="200" r="9"/>
+  </g>
+  <circle cx="860" cy="200" r="9" fill="#39685a"/>
+
+  
+  <g stroke="#9bb8a5" stroke-width="1.5">
+    <line x1="75" y1="150" x2="75" y2="189"/>
+    <line x1="185" y1="211" x2="185" y2="250"/>
+    <line x1="295" y1="150" x2="295" y2="189"/>
+    <line x1="405" y1="211" x2="405" y2="250"/>
+    <line x1="525" y1="150" x2="525" y2="189"/>
+    <line x1="635" y1="211" x2="635" y2="250"/>
+    <line x1="745" y1="150" x2="745" y2="189"/>
+    <line x1="860" y1="211" x2="860" y2="250"/>
+  </g>
+
+  <text x="40" y="76" class="data">≈ Sep 2026</text>
+  <text x="40" y="96" class="titulo">Immersion at NCI</text>
+  <text x="40" y="114" class="texto">1st interview, the city's</text>
+  <text x="40" y="130" class="texto">FMR form, schedule and</text>
+  <text x="40" y="146" class="texto">paper attendance sheets</text>
+
+  <text x="140" y="270" class="data">≈ Sep–Oct 2026</text>
+  <text x="140" y="290" class="titulo">Prototypes</text>
+  <text x="140" y="308" class="texto">visual (screens) and</text>
+  <text x="140" y="324" class="texto">business rules in</text>
+  <text x="140" y="340" class="texto">Python, simulating</text>
+  <text x="140" y="356" class="texto">roll call and FMR</text>
+
+  <text x="250" y="76" class="data">≈ Oct 2026</text>
+  <text x="250" y="96" class="titulo">2nd interview</text>
+  <text x="250" y="114" class="texto">visual prototype</text>
+  <text x="250" y="130" class="texto">reviewed with NCI; FMR</text>
+  <text x="250" y="146" class="texto">and LGPD rules confirmed</text>
+
+  <text x="322" y="270" class="data">Oct 23, 2026</text>
+  <text x="322" y="290" class="titulo">Requirements</text>
+  <text x="322" y="308" class="texto">context document →</text>
+  <text x="322" y="324" class="texto">FR, NFR and BR</text>
+  <text x="322" y="340" class="texto">with status and</text>
+  <text x="322" y="356" class="texto">open questions</text>
+
+  <text x="490" y="76" class="data">Oct 25 → Nov 2026</text>
+  <text x="490" y="96" class="titulo">Coding</text>
+  <text x="490" y="114" class="texto">Django + PostgreSQL, one</text>
+  <text x="490" y="130" class="texto">branch per requirement,</text>
+  <text x="490" y="146" class="texto">CI and code review</text>
+
+  <text x="590" y="270" class="data">Nov 21, 2026</text>
+  <text x="590" y="290" class="titulo">NCI answers</text>
+  <text x="590" y="308" class="texto">open questions become</text>
+  <text x="590" y="324" class="texto">confirmed requirements</text>
+
+  <text x="710" y="76" class="data">Nov 22, 2026</text>
+  <text x="710" y="96" class="titulo">Test environment</text>
+  <text x="710" y="114" class="texto">on Render, with fictitious</text>
+  <text x="710" y="130" class="texto">data, for the NCI team</text>
+  <text x="710" y="146" class="texto">to try out</text>
+
+  <text x="778" y="270" class="data">2027</text>
+  <text x="778" y="290" class="titulo">Production</text>
+  <text x="778" y="308" class="texto">with real data, on</text>
+  <text x="778" y="324" class="texto">hosting to be agreed</text>
+  <text x="778" y="340" class="texto">with NCI</text>
+</svg>
