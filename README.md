@@ -1,124 +1,82 @@
 # NCI Idade Dourada
 
-Sistema web em Django para o NCI: cadastro de participantes e gestão de atividades (inscrição, chamada e
-frequência), com PostgreSQL.
+**English** · [Português](README.pt-BR.md)
 
-## Requisitos
+[![CI](https://github.com/piressktrr/nci-idosos/actions/workflows/django.yml/badge.svg?branch=main)](https://github.com/piressktrr/nci-idosos/actions/workflows/django.yml)
+![Python 3.14](https://img.shields.io/badge/Python-3.14-39685a?logo=python&logoColor=white)
+![Django 6.1](https://img.shields.io/badge/Django-6.1-39685a?logo=django&logoColor=white)
+![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-39685a?logo=postgresql&logoColor=white)
+![Render](https://img.shields.io/badge/deploy-Render-39685a?logo=render&logoColor=white)
+[![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-39685a)](LICENSE)
 
-- Python 3.14
-- Docker (com Docker Compose) para o PostgreSQL 17 de desenvolvimento
+A web system for the **NCI Idade Dourada de Pinheiros**, a senior community center (Núcleo de Convivência de Idosos)
+run in partnership with the São Paulo city government. Today the NCI staff consolidate paper attendance sheets by hand
+to fill in the **FMR**, the city's monthly report. The system keeps participant records and attendance and computes the
+FMR from them. Built as an academic capstone project (Projeto Integrador). The interface and the code are in
+Portuguese.
 
-As bibliotecas Python estão fixadas em `requirements.txt`. O Django roda fora do container, pela `.venv`;
-só o banco roda no Docker.
+## What it does
 
-## Como rodar (Windows / PowerShell)
+| Module | Purpose |
+|---|---|
+| **Participants** | Records, social status and history of admissions, leaves and exits |
+| **Activities** | Schedule, classes, enrollment, roll call typed from the signed sheets, attendance and waiting list |
+| **FMR** | The city's monthly report, computed from the records and the attendance |
+| **Staff accounts** | Accounts for the NCI team, with two profiles: **Equipe** (team) and **Administrador** |
 
-1. Crie o `.env` a partir do modelo e troque os valores de exemplo:
+Every change is kept in an immutable audit log, with who did it and when. Personal data is handled with Brazil's data
+protection law (LGPD) in mind: access by profile and exports recorded in the audit log.
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+## How it was built
 
-   Para gerar a `DJANGO_SECRET_KEY` (depois do passo 3):
+Requirements engineering with the client came before the first line of code. We interviewed the NCI twice, studied
+the FMR and the attendance sheets, and built two prototypes: a visual one with the screens and a
+[business-rules prototype in Python](prototipos/conceito_console/). The visual prototype was reviewed with the NCI in
+the second interview. That work produced more than 100 requirements (functional, non-functional and business rules),
+each marked Confirmed or Pending. Open questions went back to the NCI, and their answers updated the requirements
+during development.
 
-   ```powershell
-   .\.venv\Scripts\python.exe -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-   ```
+![Timeline: immersion at NCI, prototypes, second interview, requirements, coding, NCI answers, test environment and production](docs/img/timeline.svg)
 
-2. Suba o PostgreSQL (lê `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` e `POSTGRES_PORT` do `.env`):
+In the code, the workflow is one branch per requirement and a PR to `develop`, with CI and review. A requirement is
+only marked done with a test that proves it, and there are more than 800 automated tests.
 
-   ```powershell
-   docker compose up -d
-   ```
+## Architecture
 
-   O banco fica acessível só nesta máquina, em `127.0.0.1:5433`. Use `docker compose stop` para parar
-   (os dados ficam no volume `postgres_data`).
+![Architecture: GitHub and CI, web service on Render with the Django apps on top of core, and Render's PostgreSQL](docs/img/architecture.svg)
 
-3. Crie o ambiente virtual e instale as dependências:
+- **Application:** a Django monolith with one app per module. Modules connect through contracts and settings, not
+  through foreign keys to each other, and the FMR only reads the other modules. Audit and profiles live in `core`.
+- **Delivery:** every PR runs on GitHub Actions (lint, checks, migrations and tests). Merging to `main` deploys to
+  Render: `collectstatic` at build, `migrate` at start, `gunicorn` serving Django and `whitenoise` serving static
+  files.
+- **Environments:** Render is for testing only, with fictitious data. Production with real data, in 2027, will run on
+  hosting agreed with the NCI.
 
-   ```powershell
-   py -3.14 -m venv .venv
-   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-   ```
+## Run locally (Windows / PowerShell)
 
-4. Aplique as migrations e crie sua conta administrativa:
-
-   ```powershell
-   .\.venv\Scripts\python.exe manage.py migrate
-   .\.venv\Scripts\python.exe manage.py createsuperuser
-   ```
-
-5. Rode o servidor de desenvolvimento:
-
-   ```powershell
-   .\.venv\Scripts\python.exe manage.py runserver
-   ```
-
-   Acesse <http://localhost:8000> e entre em <http://localhost:8000/entrar/>.
-
-> **Use sempre o Python da `.venv`** (`.\.venv\Scripts\python.exe`). Com o Python do sistema, o Django
-> não encontra as dependências e falha com `ModuleNotFoundError: No module named 'dotenv'`.
-
-O projeto usa o usuário padrão do Django (`auth.User`). Senhas precisam ter pelo menos 10 caracteres.
-
-## Perfis de acesso
-
-Há dois grupos, criados automaticamente a cada `migrate`:
-
-- **Equipe** (usuário comum): consulta, cadastra e corrige participantes.
-- **Administrador**: tudo de participantes e a administração de contas e grupos (ver, criar e alterar;
-  contas são desativadas, não excluídas).
-
-As contas são cadastradas e administradas em **Gestão de Colaboradores** (`/colaboradores/`), visível só para
-administradores (membros de "Administrador" ou superusuários): cadastro com perfil e senha inicial, edição de nome,
-e-mail e perfil, e definição de nova senha. Tudo fica no histórico da conta (a senha nunca é gravada na auditoria).
-Ninguém altera o próprio perfil e o sistema não fica sem administrador ativo. Contas não são excluídas: para tirar
-o acesso, **desative** a conta na mesma tela (RF-USR-04). Só um superusuário altera a conta de outro superusuário.
-Conta sem grupo não acessa nenhum módulo. Contas e grupos não aparecem no `/admin/` do Django (assim toda mudança
-de conta fica na auditoria).
-
-**Esqueci minha senha** (RF-USR-05): o link na tela de entrada envia um e-mail com um link de redefinição, válido
-por 2 horas e de uso único, para o e-mail cadastrado na conta (cada conta precisa de um e-mail próprio). Fora do
-ambiente local é preciso configurar o serviço de e-mail no `.env` (`DJANGO_EMAIL_BACKEND`, `DJANGO_EMAIL_HOST`,
-`DJANGO_EMAIL_PORT`, `DJANGO_EMAIL_HOST_USER`, `DJANGO_EMAIL_HOST_PASSWORD`, `DJANGO_DEFAULT_FROM_EMAIL`); em
-desenvolvimento o e-mail aparece no console.
-Para recriar os grupos ou repor permissões mínimas removidas (por exemplo, em produção), rode:
+Requires Python 3.14 and Docker. Only the database runs in Docker; Django runs from the `.venv`.
 
 ```powershell
-.\.venv\Scripts\python.exe manage.py garantir_perfis
+Copy-Item .env.example .env        # replace the example values
+docker compose up -d               # PostgreSQL on 127.0.0.1:5433
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py createsuperuser
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
-O comando é idempotente e não remove permissões acrescentadas à mão aos grupos.
+Open <http://localhost:8000/entrar/>. Tests: `.\.venv\Scripts\python.exe manage.py test`, with the container running.
 
-## Testes e verificações
+## Documentation (in Portuguese)
 
-Os testes rodam no PostgreSQL do Docker (o Django cria e apaga um banco de teste), então o container
-precisa estar no ar.
+- [Requirements](docs/requisitos/) and [progress per requirement](docs/progresso/)
+- [Contracts between modules](docs/dependencias.md)
+- [Branch and PR workflow](docs/workflow_git.md)
+- [Operations](docs/operacao/manutencao.md), [backup](docs/operacao/backup.md) and
+  [Render test environment](docs/operacao/deploy-teste.md)
 
-```powershell
-.\.venv\Scripts\python.exe manage.py test
-.\.venv\Scripts\python.exe manage.py check
-.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
-.\.venv\Scripts\python.exe -m pip check
-```
+## License
 
-## Produção
-
-Com `DJANGO_DEBUG=False` passam a valer HTTPS obrigatório, cookies seguros e HSTS. Antes de publicar,
-preencha no `.env` `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, as variáveis de e-mail e
-`DJANGO_ADMINS` (veja `.env.example`), rode `manage.py collectstatic` (gera `staticfiles/`) e confira:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py check --deploy
-```
-
-## Operação
-
-Documentação para manter o sistema depois do projeto acadêmico, em [`docs/operacao/`](docs/operacao/):
-
-- [Backup e restauração](docs/operacao/backup.md) (RNF-SEG-10): o que copiar, `pg_dump`/`pg_restore`,
-  teste de restauração periódico e cuidados com a LGPD.
-- [Operação, manutenção e transferência](docs/operacao/manutencao.md) (RNF-SEG-12): arquitetura,
-  atualização do código, variáveis do `.env`, CI, logs e checklist de entrega ao NCI.
-- [Deploy do ambiente de teste no Render](docs/operacao/deploy-teste.md): `render.yaml`, variáveis de
-  produção, primeiro administrador e limitações do plano gratuito (somente dados fictícios).
+[Apache 2.0](LICENSE).

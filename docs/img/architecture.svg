@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img"
+     aria-labelledby="titulo descricao">
+  <title id="titulo">NCI Idade Dourada system architecture</title>
+  <desc id="descricao">Developers open PRs on GitHub; GitHub Actions runs lint, checks and tests. Merging to main deploys to Render. On Render, the web service (gunicorn, whitenoise and Django with the participantes, atividades, relatorios and usuarios apps on top of core) serves the NCI team over HTTPS and stores data in Render's PostgreSQL.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#39685a"/>
+    </marker>
+    <marker id="seta-clara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#7a948a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+    .nome { font-size: 15px; font-weight: 700; fill: #22332d; }
+    .texto { font-size: 12.5px; fill: #4a5a53; }
+    .rotulo { font-size: 12px; font-weight: 700; fill: #39685a; }
+    .claro { font-size: 11.5px; fill: #6a7d75; font-style: italic; }
+    .faixa { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; fill: #39685a; }
+    .rodape { font-size: 12.5px; fill: #4a5a53; }
+  </style>
+
+  <rect width="960" height="580" rx="16" fill="#fbfcfa"/>
+
+  <!-- Fluxo de desenvolvimento -->
+  <rect x="24" y="28" width="170" height="70" rx="12" fill="#f8f0d5" stroke="#d9c88f"/>
+  <text x="109" y="58" text-anchor="middle" class="nome">Developers</text>
+  <text x="109" y="78" text-anchor="middle" class="texto">one branch per requirement</text>
+
+  <line x1="196" y1="63" x2="262" y2="63" stroke="#39685a" stroke-width="2.5" marker-end="url(#seta)"/>
+  <text x="229" y="54" text-anchor="middle" class="rotulo">PR</text>
+
+  <rect x="266" y="28" width="200" height="70" rx="12" fill="#ffffff" stroke="#9bb8a5" stroke-width="1.5"/>
+  <text x="366" y="58" text-anchor="middle" class="nome">GitHub</text>
+  <text x="366" y="78" text-anchor="middle" class="texto">PR → develop → main</text>
+
+  <line x1="468" y1="63" x2="636" y2="63" stroke="#39685a" stroke-width="2.5" marker-end="url(#seta)"/>
+  <text x="552" y="54" text-anchor="middle" class="rotulo">on every PR and push</text>
+
+  <rect x="640" y="28" width="296" height="70" rx="12" fill="#ffffff" stroke="#9bb8a5" stroke-width="1.5"/>
+  <text x="788" y="58" text-anchor="middle" class="nome">GitHub Actions (CI)</text>
+  <text x="788" y="78" text-anchor="middle" class="texto">lint · checks · migrations · tests</text>
+
+  <line x1="366" y1="100" x2="366" y2="140" stroke="#39685a" stroke-width="2.5" marker-end="url(#seta)"/>
+  <text x="378" y="125" class="rotulo">merge to main → automatic deploy</text>
+
+  <!-- Render -->
+  <rect x="226" y="144" width="710" height="374" rx="14" fill="#d7e5d5"/>
+  <text x="246" y="170" class="faixa">RENDER · TEST ENVIRONMENT (FICTITIOUS DATA)</text>
+
+  <rect x="246" y="184" width="500" height="318" rx="12" fill="#eef4ed" stroke="#9bb8a5" stroke-width="1.5"/>
+  <text x="262" y="210" class="faixa" style="font-size:11.5px">WEB SERVICE: GUNICORN + WHITENOISE + DJANGO 6.1</text>
+
+  <rect x="262" y="228" width="228" height="78" rx="10" fill="#ffffff" stroke="#9bb8a5" stroke-width="1.5"/>
+  <text x="276" y="253" class="nome">participantes</text>
+  <text x="276" y="273" class="texto">participant records, social</text>
+  <text x="276" y="289" class="texto">status, admissions and exits</text>
+  <rect x="506" y="228" width="228" height="78" rx="10" fill="#ffffff" stroke="#9bb8a5" stroke-width="1.5"/>
+  <text x="520" y="253" class="nome">atividades</text>
+  <text x="520" y="273" class="texto">schedule, classes, enrollment,</text>
+  <text x="520" y="289" class="texto">attendance, waiting list</text>
+  <rect x="262" y="324" width="228" height="78" rx="10" fill="#ffffff" stroke="#9bb8a5" stroke-width="1.5"/>
+  <text x="276" y="349" class="nome">relatorios (FMR)</text>
+  <text x="276" y="369" class="texto">the city's monthly report,</text>
+  <text x="276" y="385" class="texto">computed from the other apps</text>
+  <rect x="506" y="324" width="228" height="78" rx="10" fill="#ffffff" stroke="#9bb8a5" stroke-width="1.5"/>
+  <text x="520" y="349" class="nome">usuarios</text>
+  <text x="520" y="369" class="texto">staff accounts, Team and</text>
+  <text x="520" y="385" class="texto">Administrator profiles</text>
+
+  <line x1="376" y1="323" x2="376" y2="309" stroke="#7a948a" stroke-width="1.5" marker-end="url(#seta-clara)"/>
+  <path d="M491 352 C 500 336, 508 320, 540 309" fill="none" stroke="#7a948a" stroke-width="1.5"
+        stroke-dasharray="4 3" marker-end="url(#seta-clara)"/>
+  <text x="386" y="320" class="claro">reads</text>
+
+  <rect x="262" y="414" width="472" height="74" rx="10" fill="#39685a"/>
+  <text x="278" y="442" class="nome" style="fill:#ffffff">core</text>
+  <text x="278" y="466" class="texto" style="fill:#e4efe6">immutable audit log · access profiles · contracts between apps</text>
+
+  <line x1="748" y1="345" x2="786" y2="345" stroke="#39685a" stroke-width="2.5" marker-end="url(#seta)"/>
+
+  <path d="M792 300 a64 16 0 0 1 128 0 v92 a64 16 0 0 1 -128 0 Z" fill="#f8f0d5" stroke="#d9c88f"/>
+  <ellipse cx="856" cy="300" rx="64" ry="16" fill="#fbf5e3" stroke="#d9c88f"/>
+  <text x="856" y="352" text-anchor="middle" class="nome">PostgreSQL 17</text>
+  <text x="856" y="372" text-anchor="middle" class="texto">Render database</text>
+
+  <!-- Navegador -->
+  <rect x="24" y="290" width="160" height="110" rx="12" fill="#f8f0d5" stroke="#d9c88f"/>
+  <text x="104" y="338" text-anchor="middle" class="nome">Browser</text>
+  <text x="104" y="358" text-anchor="middle" class="texto">NCI staff</text>
+  <line x1="186" y1="345" x2="244" y2="345" stroke="#39685a" stroke-width="2.5" marker-end="url(#seta)"/>
+  <text x="206" y="336" text-anchor="middle" class="rotulo">HTTPS</text>
+
+  <text x="24" y="550" class="rodape">Local development: runserver + PostgreSQL 17 in Docker.  Production (2027): hosting to be agreed with NCI.</text>
+</svg>
